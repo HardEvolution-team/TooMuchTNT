@@ -1,0 +1,82 @@
+package com.electrifiedded.toomuchtnt;
+
+import com.electrifiedded.archaiclib.legacy.sound.LegacySounds;
+import com.electrifiedded.archaiclib.legacy.entity.LegacyThrowable;
+import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.entity.projectile.EntityThrowable;
+import net.minecraft.util.DamageSource;
+import net.minecraft.util.EnumParticleTypes;
+import net.minecraft.util.math.RayTraceResult;
+import net.minecraft.world.World;
+
+public class EntityEruptingDynamite extends EntityThrowable {
+   public EntityEruptingDynamite(World par1World) {
+      super(par1World);
+   }
+
+   public EntityEruptingDynamite(World par1World, EntityLivingBase par2EntityLivingBase) {
+      super(par1World, par2EntityLivingBase);
+      LegacyThrowable.applyLegacyThrowerInit(this, par2EntityLivingBase);
+   }
+
+   public EntityEruptingDynamite(World par1World, double par2, double par4, double par6) {
+      super(par1World, par2, par4, par6);
+   }
+
+   @Override
+   protected void onImpact(RayTraceResult par1MovingObjectPosition) {
+      if (par1MovingObjectPosition.entityHit != null) {
+         byte b0 = 0;
+         par1MovingObjectPosition.entityHit.attackEntityFrom(DamageSource.causeThrownDamage(this, this.getThrower()), b0);
+      }
+
+      for (int i = 0; i < 8; i++) {
+         this.world
+            .spawnParticle(EnumParticleTypes.SMOKE_NORMAL, this.posX, this.posY, this.posZ, 0.0, 0.0, 0.0, new int[0]);
+         this.world.spawnParticle(EnumParticleTypes.FLAME, this.posX, this.posY + 0.3, this.posZ, 0.0, 0.0, 0.0, new int[0]);
+      }
+
+      if (!this.world.isRemote) {
+         EntityEruptingTNTPrimed entity = new EntityEruptingTNTPrimed(
+            this.world, (float)this.posX, (float)this.posY, (float)this.posZ, this.getThrower()
+         );
+         this.world.spawnEntity(entity);
+         LegacySounds.playSoundAtEntity(this.world, entity, "random.fuse", 10.0F, 1.0F);
+         entity.fuse1 = true;
+         entity = new EntityEruptingTNTPrimed(
+            this.world, (float)this.posX, (float)this.posY, (float)this.posZ, this.getThrower()
+         );
+         this.world.spawnEntity(entity);
+         entity.fuse2 = true;
+         entity = new EntityEruptingTNTPrimed(
+            this.world, (float)this.posX, (float)this.posY, (float)this.posZ, this.getThrower()
+         );
+         this.world.spawnEntity(entity);
+         entity.fuse3 = true;
+         entity = new EntityEruptingTNTPrimed(
+            this.world, (float)this.posX, (float)this.posY, (float)this.posZ, this.getThrower()
+         );
+         this.world.spawnEntity(entity);
+         entity.fuse4 = true;
+         entity = new EntityEruptingTNTPrimed(
+            this.world, (float)this.posX, (float)this.posY, (float)this.posZ, this.getThrower()
+         );
+         this.world.spawnEntity(entity);
+         entity.fuse5 = true;
+         entity = new EntityEruptingTNTPrimed(
+            this.world, (float)this.posX, (float)this.posY, (float)this.posZ, this.getThrower()
+         );
+         this.world.spawnEntity(entity);
+         entity.fuse6 = true;
+         this.setDead();
+      }
+   }
+
+   @Override
+   public void onUpdate() {
+      super.onUpdate();
+      this.world
+         .spawnParticle(EnumParticleTypes.SMOKE_NORMAL, this.posX, this.posY + 0.3, this.posZ, 0.0, 0.0, 0.0, new int[0]);
+      this.world.spawnParticle(EnumParticleTypes.FLAME, this.posX, this.posY + 0.3, this.posZ, 0.0, 0.0, 0.0, new int[0]);
+   }
+}

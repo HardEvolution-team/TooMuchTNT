@@ -1,0 +1,8 @@
+{
+  "parent": "block/cube_bottom_top",
+  "textures": {
+    "bottom": "toomuchtnt:blocks/globaldisaster_bottom",
+    "top": "toomuchtnt:blocks/globaldisaster_top",
+    "side": "toomuchtnt:blocks/globaldisaster"
+  }
+}

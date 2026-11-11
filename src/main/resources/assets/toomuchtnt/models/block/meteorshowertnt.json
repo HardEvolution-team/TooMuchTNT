@@ -1,0 +1,8 @@
+{
+  "parent": "block/cube_bottom_top",
+  "textures": {
+    "bottom": "toomuchtnt:blocks/meteorshowertnt_bottom",
+    "top": "toomuchtnt:blocks/meteorshowertnt_top",
+    "side": "toomuchtnt:blocks/meteorshowertnt"
+  }
+}

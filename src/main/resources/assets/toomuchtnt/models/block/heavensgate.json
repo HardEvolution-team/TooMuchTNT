@@ -1,0 +1,8 @@
+{
+  "parent": "block/cube_bottom_top",
+  "textures": {
+    "bottom": "toomuchtnt:blocks/heavensgate_bottom",
+    "top": "toomuchtnt:blocks/heavensgate_top",
+    "side": "toomuchtnt:blocks/heavensgate"
+  }
+}

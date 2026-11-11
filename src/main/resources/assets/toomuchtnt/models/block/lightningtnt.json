@@ -1,0 +1,8 @@
+{
+  "parent": "block/cube_bottom_top",
+  "textures": {
+    "bottom": "toomuchtnt:blocks/lightningtnt_bottom",
+    "top": "toomuchtnt:blocks/lightningtnt_top",
+    "side": "toomuchtnt:blocks/lightningtnt"
+  }
+}

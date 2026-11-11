@@ -1,0 +1,8 @@
+{
+  "parent": "block/cube_bottom_top",
+  "textures": {
+    "bottom": "toomuchtnt:blocks/hellsgate_bottom",
+    "top": "toomuchtnt:blocks/hellsgate_top",
+    "side": "toomuchtnt:blocks/hellsgate"
+  }
+}

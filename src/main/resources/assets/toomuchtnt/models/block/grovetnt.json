@@ -1,0 +1,8 @@
+{
+  "parent": "block/cube_bottom_top",
+  "textures": {
+    "bottom": "toomuchtnt:blocks/grovetnt_bottom",
+    "top": "toomuchtnt:blocks/grovetnt_top",
+    "side": "toomuchtnt:blocks/grovetnt"
+  }
+}

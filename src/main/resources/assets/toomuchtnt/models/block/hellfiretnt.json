@@ -1,0 +1,8 @@
+{
+  "parent": "block/cube_bottom_top",
+  "textures": {
+    "bottom": "toomuchtnt:blocks/hellfiretnt_bottom",
+    "top": "toomuchtnt:blocks/hellfiretnt_top",
+    "side": "toomuchtnt:blocks/hellfiretnt"
+  }
+}

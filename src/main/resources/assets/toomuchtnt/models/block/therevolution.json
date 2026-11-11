@@ -1,0 +1,11 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "toomuchtnt:blocks/therevolution_bottom",
+    "up": "toomuchtnt:blocks/therevolution_top",
+    "north": "toomuchtnt:blocks/therevolution2",
+    "east": "toomuchtnt:blocks/therevolution",
+    "south": "toomuchtnt:blocks/therevolution2",
+    "west": "toomuchtnt:blocks/therevolution"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "block/cube_bottom_top",
+  "textures": {
+    "bottom": "toomuchtnt:blocks/sandfirework_bottom",
+    "top": "toomuchtnt:blocks/sandfirework_top",
+    "side": "toomuchtnt:blocks/sandfirework"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "block/cube_bottom_top",
+  "textures": {
+    "bottom": "toomuchtnt:blocks/chicxulub_bottom",
+    "top": "toomuchtnt:blocks/chicxulub_top",
+    "side": "toomuchtnt:blocks/chicxulub"
+  }
+}

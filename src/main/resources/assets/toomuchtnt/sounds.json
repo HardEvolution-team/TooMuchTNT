@@ -1,0 +1,11 @@
+{
+  "impact": {
+    "category": "weather",
+    "sounds": [
+      {
+        "name": "toomuchtnt:impact",
+        "stream": false
+      }
+    ]
+  }
+}
