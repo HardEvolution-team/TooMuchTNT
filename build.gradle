@@ -58,7 +58,7 @@ unimined.minecraft {
         loader "0.6.13-alpha"
         runs.all {
             systemProperty("crl.dev.mixin", "${mod_id}.mixin.json")
-            args += ['--username', minecraft_username]
+            args += ['--username', minecraft_username, '--width', '1280', '--height', '720']
             def extraArgs = extra_jvm_args
             if (extraArgs != null && !extraArgs.trim().isEmpty()) {
                 jvmArgs += extraArgs.split { "\\s+" }.toList()
