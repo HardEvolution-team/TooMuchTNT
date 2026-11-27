@@ -43,7 +43,7 @@ public class ExplosionCubicTNT {
       this.DropsBlocks = TooMuchTNT.DropsBlocks;
       this.isSmoking = true;
       this.field_77289_h = TooMuchTNT.CubicTNTsmoothness;
-      this.explosionRNG = new Random();
+      this.explosionRNG = new com.electrifiedded.archaiclib.util.FastRandom();
       this.affectedBlockPositions = new ArrayList<>();
       this.playerKnockbackMap = new HashMap<>();
       this.TNT = new Explosion(this.worldObj, this.exploder, this.explosionX, this.explosionY, this.explosionZ, this.explosionSize, false, true);
@@ -56,8 +56,18 @@ public class ExplosionCubicTNT {
    }
 
    public void doExplosionA() {
+      if (this.worldObj.isRemote) return; // server computes blocks/damage; client gets chunk + sound
+      boolean batch = com.electrifiedded.archaiclib.world.BlastBatch.open(this.worldObj);
+      try {
+         this.doExplosionA0();
+      } finally {
+         if (batch) com.electrifiedded.archaiclib.world.BlastBatch.close();
+      }
+   }
+
+   private void doExplosionA0() {
       float f = this.explosionSize;
-      HashSet hashset = new HashSet();
+      com.electrifiedded.archaiclib.util.BlockPosSet hashset = new com.electrifiedded.archaiclib.util.BlockPosSet();
 
       for (int i = 0; i < this.field_77289_h; i++) {
          for (int j = 0; j < this.field_77289_h; j++) {
@@ -150,6 +160,15 @@ public class ExplosionCubicTNT {
    }
 
    public void doExplosionB(boolean par1) {
+      boolean batch = com.electrifiedded.archaiclib.world.BlastBatch.open(this.worldObj);
+      try {
+         this.doExplosionB0(par1);
+      } finally {
+         if (batch) com.electrifiedded.archaiclib.world.BlastBatch.close();
+      }
+   }
+
+   private void doExplosionB0(boolean par1) {
       LegacySounds.playSoundEffect(this.worldObj, 
             this.explosionX,
             this.explosionY,

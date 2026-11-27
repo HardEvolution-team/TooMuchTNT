@@ -24,7 +24,7 @@ import net.minecraft.world.World;
 public class ExplosionParticleNuclear {
    public boolean isSmoking = true;
    private int field_77289_h = TooMuchTNT.NuclearTNTsmoothness;
-   private Random explosionRNG = new Random();
+   private Random explosionRNG = new com.electrifiedded.archaiclib.util.FastRandom();
    private World worldObj;
    public double explosionX;
    public double explosionY;
@@ -46,10 +46,11 @@ public class ExplosionParticleNuclear {
    }
 
    public void doExplosionA() {
+      this.field_77289_h = com.electrifiedded.archaiclib.world.BlastBatch.rayGrid(this.field_77289_h, this.explosionSize, Math.max(1.0, Math.max(Math.max((double)(3.0), 1.0), (double)(3.0))));
       float f = this.explosionSize;
-      HashSet hashset = new HashSet();
+      com.electrifiedded.archaiclib.util.BlockPosSet hashset = new com.electrifiedded.archaiclib.util.BlockPosSet();
 
-      for (int i = 0; i < this.field_77289_h; i++) {
+      com.electrifiedded.archaiclib.world.ParallelRays.run(this.worldObj, this.field_77289_h, i -> {
          for (int j = 0; j < this.field_77289_h; j++) {
             for (int k = 0; k < this.field_77289_h; k++) {
                if (i == 0 || i == this.field_77289_h - 1 || j == 0 || j == this.field_77289_h - 1 || k == 0 || k == this.field_77289_h - 1) {
@@ -70,7 +71,7 @@ public class ExplosionParticleNuclear {
                      int l = MathHelper.floor(d0);
                      int i1 = MathHelper.floor(d1);
                      int j1 = MathHelper.floor(d2);
-                     IBlockState iblockstate = this.worldObj.getBlockState(blockpos);
+                     IBlockState iblockstate = com.electrifiedded.archaiclib.world.ParallelRays.state(this.worldObj, blockpos);
                      if (f1 > 0.0F && (this.exploder == null || this.exploder.canExplosionDestroyBlock(this.TNT, this.worldObj, blockpos, iblockstate, f1))) {
                         hashset.add(blockpos);
                      }
@@ -82,7 +83,7 @@ public class ExplosionParticleNuclear {
                }
             }
          }
-      }
+      });
 
       this.affectedBlockPositions.addAll(hashset);
       this.explosionSize *= 6.0F;

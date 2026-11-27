@@ -27,7 +27,7 @@ public class ExplosionMultiplyTNT {
    public boolean isFlaming = false;
    public boolean isSmoking = true;
    private int field_77289_h = TooMuchTNT.MultiplyTNTsmoothness;
-   private Random explosionRNG = new Random();
+   private Random explosionRNG = new com.electrifiedded.archaiclib.util.FastRandom();
    private World worldObj;
    public double explosionX;
    public double explosionY;
@@ -49,10 +49,21 @@ public class ExplosionMultiplyTNT {
    }
 
    public void doExplosionA() {
-      float f = this.explosionSize;
-      HashSet hashset = new HashSet();
+      if (this.worldObj.isRemote) return; // server computes blocks/damage; client gets chunk + sound
+      boolean batch = com.electrifiedded.archaiclib.world.BlastBatch.open(this.worldObj);
+      try {
+         this.doExplosionA0();
+      } finally {
+         if (batch) com.electrifiedded.archaiclib.world.BlastBatch.close();
+      }
+   }
 
-      for (int i = 0; i < this.field_77289_h; i++) {
+   private void doExplosionA0() {
+      this.field_77289_h = com.electrifiedded.archaiclib.world.BlastBatch.rayGrid(this.field_77289_h, this.explosionSize, Math.max(1.0, Math.max(Math.max(1.0, 1.0), 1.0)));
+      float f = this.explosionSize;
+      com.electrifiedded.archaiclib.util.BlockPosSet hashset = new com.electrifiedded.archaiclib.util.BlockPosSet();
+
+      com.electrifiedded.archaiclib.world.ParallelRays.run(this.worldObj, this.field_77289_h, i -> {
          for (int j = 0; j < this.field_77289_h; j++) {
             for (int k = 0; k < this.field_77289_h; k++) {
                if (i == 0 || i == this.field_77289_h - 1 || j == 0 || j == this.field_77289_h - 1 || k == 0 || k == this.field_77289_h - 1) {
@@ -73,7 +84,7 @@ public class ExplosionMultiplyTNT {
                      int l = MathHelper.floor(d0);
                      int i1 = MathHelper.floor(d1);
                      int j1 = MathHelper.floor(d2);
-                     IBlockState iblockstate = this.worldObj.getBlockState(blockpos);
+                     IBlockState iblockstate = com.electrifiedded.archaiclib.world.ParallelRays.state(this.worldObj, blockpos);
                      if (iblockstate.getBlock() == Blocks.BEDROCK || iblockstate.getBlock() == Blocks.OBSIDIAN) {
                         float f3 = this.exploder != null
                            ? this.exploder.getExplosionResistance(this.TNT, this.worldObj, blockpos, iblockstate)
@@ -102,7 +113,7 @@ public class ExplosionMultiplyTNT {
                }
             }
          }
-      }
+      });
 
       this.affectedBlockPositions.addAll(hashset);
       this.explosionSize *= 2.0F;
@@ -144,6 +155,15 @@ public class ExplosionMultiplyTNT {
    }
 
    public void doExplosionB(boolean par1) {
+      boolean batch = com.electrifiedded.archaiclib.world.BlastBatch.open(this.worldObj);
+      try {
+         this.doExplosionB0(par1);
+      } finally {
+         if (batch) com.electrifiedded.archaiclib.world.BlastBatch.close();
+      }
+   }
+
+   private void doExplosionB0(boolean par1) {
       LegacySounds.playSoundEffect(this.worldObj, 
             this.explosionX,
             this.explosionY,

@@ -61,7 +61,7 @@ public class EntityEruptingTNTPrimed extends Entity {
             ((EntityPlayerMP)entityplayer)
                .connection
                .sendPacket(
-                  new SPacketExplosion(par2, par4, par6, par8, explosion.affectedBlockPositions, (Vec3d)explosion.getPlayerKnockbackMap().get(entityplayer))
+                  new SPacketExplosion(par2, par4, par6, par8, com.electrifiedded.archaiclib.world.BlastBatch.packetSample(explosion.affectedBlockPositions), (Vec3d)explosion.getPlayerKnockbackMap().get(entityplayer))
                );
          }
       }

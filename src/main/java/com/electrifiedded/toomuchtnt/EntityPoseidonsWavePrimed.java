@@ -39,7 +39,7 @@ public class EntityPoseidonsWavePrimed extends Entity {
             ((EntityPlayerMP)entityplayer)
                .connection
                .sendPacket(
-                  new SPacketExplosion(par2, par4, par6, par8, explosion.affectedBlockPositions, (Vec3d)explosion.getPlayerKnockbackMap().get(entityplayer))
+                  new SPacketExplosion(par2, par4, par6, par8, com.electrifiedded.archaiclib.world.BlastBatch.packetSample(explosion.affectedBlockPositions), (Vec3d)explosion.getPlayerKnockbackMap().get(entityplayer))
                );
          }
       }
@@ -237,7 +237,7 @@ public class EntityPoseidonsWavePrimed extends Entity {
    }
 
    private void explode() {
-      int i = (300 + new Random().nextInt(600)) * 20;
+      int i = (300 + com.electrifiedded.archaiclib.util.FastRandom.shared().nextInt(600)) * 20;
       int var5 = 1000;
       WorldServer worldserver = this.world.getMinecraftServer().worlds[0];
       WorldInfo worldinfo = worldserver.getWorldInfo();

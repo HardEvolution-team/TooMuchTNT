@@ -103,7 +103,7 @@ public class BlockUraniumOre extends Block {
 
    @Override
    public void harvestBlock(World worldIn, EntityPlayer player, BlockPos pos, IBlockState state, TileEntity te, ItemStack stack) {
-      Random ran = new Random();
+      Random ran = new com.electrifiedded.archaiclib.util.FastRandom();
       int explodeChance = ran.nextInt(2);
       if (explodeChance == 0) {
          int i = pos.getX();

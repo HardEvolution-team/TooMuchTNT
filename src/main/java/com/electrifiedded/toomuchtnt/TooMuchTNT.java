@@ -22,7 +22,7 @@ import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;
 import net.minecraftforge.fml.common.registry.EntityRegistry;
 import net.minecraftforge.fml.common.registry.GameRegistry;
 
-@Mod(modid = Reference.MOD_ID, name = Reference.MOD_NAME, version = Reference.VERSION, dependencies = "required-after:archaiclib@[1.1.0,)")
+@Mod(modid = Reference.MOD_ID, name = Reference.MOD_NAME, version = Reference.VERSION, dependencies = "required-after:archaiclib@[1.46.0,)")
 public class TooMuchTNT {
    @SidedProxy(clientSide = "com.electrifiedded.toomuchtnt.ClientProxyTooMuchTNT", serverSide = "com.electrifiedded.toomuchtnt.CommonProxyTooMuchTNT")
    public static CommonProxyTooMuchTNT proxy;
